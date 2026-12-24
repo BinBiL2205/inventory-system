@@ -8,6 +8,7 @@
     "dev": "tsc -p tsconfig.json --watch",
     "start": "node dist/main.js",
     "db:codegen": "kysely-codegen --env-file ../../.env --dialect postgres --out-file src/shared/database/db.types.ts",
+    "db:seed": "node --env-file=../../.env dist/shared/database/seed.js",
     "clean": "node -e \"require('fs').rmSync('dist',{recursive:true,force:true})\""
   },
   "dependencies": {

@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react';
 import { createBrowserRouter, Navigate } from 'react-router-dom';
+import { LoginPage } from '../features/auth';
 import { DashboardLayout } from './layouts/DashboardLayout';
 import { useAuth, type UserRole } from './providers';
 
@@ -45,7 +46,7 @@ function PlaceholderPage({ title }: { title: string }) {
 export const router = createBrowserRouter([
   {
     path: '/login',
-    element: <PlaceholderPage title="Login" />,
+    element: <LoginPage />,
   },
   {
     path: '/',
