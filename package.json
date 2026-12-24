@@ -1,0 +1,25 @@
+{
+  "name": "inventory-gudang-system",
+  "private": true,
+  "packageManager": "pnpm@10.0.0",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "typecheck": "pnpm -r --if-present typecheck",
+    "lint": "pnpm -r --if-present lint",
+    "build": "pnpm -r --if-present build",
+    "test:unit": "pnpm -r --if-present test:unit",
+    "test:int": "pnpm -r --if-present test:int",
+    "db:up": "docker compose up -d",
+    "db:down": "docker compose down",
+    "db:reset": "docker compose down -v && docker compose up -d",
+    "db:codegen": "pnpm --filter @repo/api db:codegen",
+    "dev:api": "pnpm --filter @repo/api dev",
+    "dev:web": "pnpm --filter @repo/web dev"
+  },
+  "devDependencies": {
+    "kysely-codegen": "^0.20.0",
+    "typescript": "^5.7.3"
+  }
+}

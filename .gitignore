@@ -1,0 +1,11 @@
+node_modules/
+dist/
+build/
+coverage/
+.env
+.env.*
+!.env.example
+rancangan-sistem-inventory.md
+*.log
+.DS_Store
+Thumbs.db
