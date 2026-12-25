@@ -1,2 +1,2 @@
-// Placeholder modul catalog (products, product_units, warehouses, customers).
-export {};
+export * from './catalog.module';
+export * from './catalog.service';

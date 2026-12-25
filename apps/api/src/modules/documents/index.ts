@@ -1,2 +1,2 @@
-// Placeholder modul documents (receipt, issue, transfer, adjustment, reverse).
-export {};
+export * from './documents.module';
+export * from './documents.service';
