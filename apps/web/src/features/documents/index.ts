@@ -1,2 +1,2 @@
-// Kerangka fitur documents (barang masuk, keluar, adjustment, reverse).
-export {};
+export * from './api/documents.api';
+export * from './pages/DocumentsPage';

@@ -1,5 +1,10 @@
 import { Body, Controller, Get, Post, UseGuards, UseInterceptors } from '@nestjs/common';
-import { createReceiptSchema, type CreateReceiptRequest } from '@repo/contracts';
+import {
+  createIssueSchema,
+  createReceiptSchema,
+  type CreateIssueRequest,
+  type CreateReceiptRequest,
+} from '@repo/contracts';
 import { CurrentUser, type AuthenticatedUser } from '../../shared/http/decorators/current-user.decorator';
 import { Roles } from '../../shared/http/decorators/roles.decorator';
 import { IdempotencyInterceptor } from '../../shared/http/idempotency.interceptor';
@@ -23,8 +28,23 @@ export class DocumentsController {
     return this.documentsService.createAndPostReceipt(user.id, body);
   }
 
+  @Post('documents/issue')
+  @Roles('admin', 'supervisor')
+  @UseInterceptors(IdempotencyInterceptor)
+  createIssue(
+    @CurrentUser() user: AuthenticatedUser,
+    @Body(new ZodValidationPipe(createIssueSchema)) body: CreateIssueRequest,
+  ) {
+    return this.documentsService.createAndPostIssue(user.id, body);
+  }
+
   @Get('stocks')
   listStocks() {
     return this.documentsService.listStocks();
+  }
+
+  @Get('stock-movements')
+  listMovements() {
+    return this.documentsService.listMovements();
   }
 }

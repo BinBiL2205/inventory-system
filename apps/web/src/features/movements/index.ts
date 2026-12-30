@@ -1,2 +1,2 @@
-// Kerangka fitur movements (riwayat mutasi berpaginasi & filter).
-export {};
+export * from './api/movements.api';
+export * from './pages/MovementsPage';

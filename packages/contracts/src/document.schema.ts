@@ -25,3 +25,19 @@ export const createReceiptSchema = z.object({
     .min(1, 'Minimal 1 baris barang masuk'),
 });
 export type CreateReceiptRequest = z.infer<typeof createReceiptSchema>;
+
+export const createIssueSchema = z.object({
+  source_warehouse_id: z.string().min(1, 'Gudang asal wajib dipilih'),
+  reason: z.string().trim().min(1, 'Alasan barang keluar wajib diisi').max(300),
+  lines: z
+    .array(
+      z.object({
+        product_id: z.string().min(1, 'Produk wajib dipilih'),
+        qty: positiveDecimalStringSchema,
+        unit: z.string().trim().min(1).max(32),
+        factor: positiveDecimalStringSchema.default('1.0000'),
+      }),
+    )
+    .min(1, 'Minimal 1 baris barang keluar'),
+});
+export type CreateIssueRequest = z.infer<typeof createIssueSchema>;

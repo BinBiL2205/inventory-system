@@ -3,6 +3,9 @@ import { createBrowserRouter, Navigate } from 'react-router-dom';
 import { LoginPage } from '../features/auth';
 import { CatalogPage } from '../features/catalog';
 import { CustomersPage } from '../features/customers';
+import { DocumentsPage } from '../features/documents';
+import { MovementsPage } from '../features/movements';
+import { StocksPage } from '../features/stocks';
 import { Badge, EmptyState } from '../shared/ui';
 import { DashboardLayout } from './layouts/DashboardLayout';
 import { useAuth, type UserRole } from './providers';
@@ -63,23 +66,11 @@ export const router = createBrowserRouter([
       { index: true, element: <Navigate to="/stocks" replace /> },
       {
         path: 'stocks',
-        element: (
-          <StageStatusPage
-            title="Stok"
-            stage="Tahap 3"
-            description="Monitoring saldo per produk & batch serta peringatan kedaluwarsa 30 hari."
-          />
-        ),
+        element: <StocksPage />,
       },
       {
         path: 'documents',
-        element: (
-          <StageStatusPage
-            title="Dokumen Stok"
-            stage="Tahap 3"
-            description="Pencatatan barang masuk (batch, expiry, harga beli), barang keluar, adjustment, dan reversal."
-          />
-        ),
+        element: <DocumentsPage />,
       },
       {
         path: 'transfers',
@@ -117,13 +108,7 @@ export const router = createBrowserRouter([
       },
       {
         path: 'movements',
-        element: (
-          <StageStatusPage
-            title="Riwayat Mutasi"
-            stage="Tahap 3"
-            description="Audit append-only seluruh pergerakan stok dengan filter tanggal, produk, batch, dan gudang."
-          />
-        ),
+        element: <MovementsPage />,
       },
       {
         path: 'catalog',

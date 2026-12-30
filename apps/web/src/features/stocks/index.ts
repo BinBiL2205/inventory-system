@@ -1,2 +1,2 @@
-// Kerangka fitur stocks (per produk & batch, peringatan kedaluwarsa 30 hari).
-export {};
+export * from './api/stocks.api';
+export * from './pages/StocksPage';
